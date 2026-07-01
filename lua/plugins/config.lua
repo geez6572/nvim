@@ -54,6 +54,12 @@ M.plugins = {
       url      = 'https://github.com/folke/noice.nvim',
       requires = { 'nui.nvim' },
     },
+    -- which-key.nvim: 按下中间键 (如 <Leader>) 后弹出后续键位/描述提示
+    -- 自动读取 vim.keymap.set 的 desc 字段, 无需额外注册
+    {
+      name = 'which-key.nvim',
+      url  = 'https://github.com/folke/which-key.nvim',
+    },
     {
       name = 'nvim-treesitter',
       url  = 'https://github.com/nvim-treesitter/nvim-treesitter',

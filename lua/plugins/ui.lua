@@ -153,4 +153,13 @@ vim.opt.fillchars = {
   verthoriz = '╋',
 }
 
+-- ═══════════════════════════════════════════════
+-- which-key.nvim — 按下中间键 (如 <Leader>) 后弹出后续键位提示
+-- 自动读取各处 vim.keymap.set 的 desc 字段, 无需手动逐项注册
+-- preset=modern: 浮窗居中极简布局; 顺带接管 marks/registers/拼写
+-- ═══════════════════════════════════════════════
+require('which-key').setup({
+  preset = 'modern',
+})
+
 -- vim: ts=2 sts=2 sw=2 et
