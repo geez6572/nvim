@@ -21,6 +21,8 @@ vim.opt.rtp:prepend(config_dir)
 
 -- 核心模块按依赖顺序加载
 require 'core.options'
+-- 主题 (持久化加载, 支持 Telescope 切换)
+require('core.theme').load()
 require 'core.keymaps'
 
 -- 插件管理: 检测 + 拉取缺失插件
