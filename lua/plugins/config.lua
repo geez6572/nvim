@@ -44,9 +44,36 @@ M.plugins = {
       name = 'blink.lib',
       url  = 'https://github.com/saghen/blink.lib',
     },
+    -- noice.nvim 依赖: 浮动命令行 + 消息重定向 (参考 LazyVim)
+    {
+      name = 'nui.nvim',
+      url  = 'https://github.com/MunifTanjim/nui.nvim',
+    },
+    {
+      name     = 'noice.nvim',
+      url      = 'https://github.com/folke/noice.nvim',
+      requires = { 'nui.nvim' },
+    },
     {
       name = 'nvim-treesitter',
       url  = 'https://github.com/nvim-treesitter/nvim-treesitter',
+    },
+    -- 主题插件 (colorscheme): 4 个社区流行主题
+    {
+      name = 'catppuccin',
+      url  = 'https://github.com/catppuccin/nvim',
+    },
+    {
+      name = 'tokyonight.nvim',
+      url  = 'https://github.com/folke/tokyonight.nvim',
+    },
+    {
+      name = 'gruvbox.nvim',
+      url  = 'https://github.com/ellisonleao/gruvbox.nvim',
+    },
+    {
+      name = 'kanagawa.nvim',
+      url  = 'https://github.com/rebelot/kanagawa.nvim',
     },
   },
   opt = {},
