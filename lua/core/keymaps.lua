@@ -113,3 +113,6 @@ end, { desc = '上一个 Hunk' })
 vim.keymap.set('n', '<leader>cf', function()
   require('conform').format({ async = true, lsp_format = 'fallback' })
 end, { desc = '格式化代码 (Conform)' })
+
+-- ── 主题切换 ───────────────────────────────────
+vim.keymap.set('n', '<leader>tt', function() require('core.theme').picker() end, { desc = '选择主题 (Telescope)' })
