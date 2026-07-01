@@ -11,7 +11,7 @@ vim.opt.signcolumn = 'yes'                -- 始终保留符号列, 避免文本
 vim.opt.colorcolumn = ''                  -- 不显示列宽标尺 (需要时在项目中按需开启)
 vim.opt.termguicolors = true              -- 启用 24-bit 真彩色 (现代终端均支持)
 vim.opt.background = 'dark'               -- 暗色背景
-vim.cmd.colorscheme('habamax')            -- Neovim 内置现代暗色主题, 原生 treesitter 支持
+-- colorscheme 改由 lua/core/theme.lua 驱动 (持久化 + Telescope 切换)
 vim.opt.pumblend = 10                     -- 补全弹窗半透明 (需终端支持)
 vim.opt.winblend = 0                      -- 浮动窗口不透明
 vim.opt.showmode = false                  -- 状态栏已显示模式, 关闭默认提示
