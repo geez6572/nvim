@@ -13,19 +13,19 @@
 --  视觉块模式返回 \22 (CTRL-V), 单独处理
 function _G._mode_name()
   local m = vim.fn.mode()
-  if m:byte() == 22 then return 'V-BLOCK' end  -- CTRL-V
+  if m:byte() == 22 then return '-- V-BLOCK --' end  -- CTRL-V
   local map = {
-    n  = 'NORMAL',
-    i  = 'INSERT',
-    R  = 'REPLACE',
-    v  = 'VISUAL',
-    V  = 'V-LINE',
-    c  = 'COMMAND',
-    t  = 'TERMINAL',
-    s  = 'SELECT',
-    S  = 'S-LINE',
+    n  = '',            -- 普通模式不显示
+    i  = '-- INSERT --',
+    R  = '-- REPLACE --',
+    v  = '-- VISUAL --',
+    V  = '-- V-LINE --',
+    c  = '-- COMMAND --',
+    t  = '-- TERMINAL --',
+    s  = '-- SELECT --',
+    S  = '-- S-LINE --',
   }
-  return map[m] or m:upper()
+  return map[m] or ('-- ' .. m:upper() .. ' --')
 end
 
 -- ── Git 分支 (来自 gitsigns buffer 变量) ────────
@@ -54,11 +54,11 @@ vim.api.nvim_set_hl(0, 'StatusLine', { link = 'Normal' })
 --  右: Git分支  行:列
 --  全程使用默认前景色, 不引入任何自定义色块
 vim.opt.statusline = table.concat({
-  ' [%{v:lua._G._mode_name()}] ',                          -- 模式徽章
+  ' %{v:lua._G._mode_name()}',                             -- 模式徽章 (普通模式为空)
+  '%=',                                                    -- ← 左右分割 →
   ' %<%f',                                                 -- 文件路径 (左截断)
   ' %m%r',                                                 -- [+]/[RO] 标记
-  '%=',                                                    -- ← 左右分割 →
-  ' %{v:lua._G._git_branch()}',                            -- Git 分支
+  '  %{v:lua._G._git_branch()}',                           -- Git 分支
   ' %l:%c ',                                               -- 行:列
 })
 
