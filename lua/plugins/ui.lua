@@ -35,31 +35,30 @@ function _G._git_branch()
   return vim.b.gitsigns_head or ''
 end
 
--- ── 自定义高亮组 ───────────────────────────────
---  StatusLineAccent: 模式徽章 (蓝底白字, 适配多数 dark colorscheme)
-vim.api.nvim_set_hl(0, 'StatusLineAccent', {
-  fg = '#1a1b26',
-  bg = '#7aa2f7',
-  bold = true,
+-- ── 状态栏融入背景 ─────────────────────────────
+--  除文字外无任何颜色块: StatusLine 链接到 Normal, 背景继承编辑区背景
+--  主题每次 :colorscheme 都会重设 StatusLine, 故用 ColorScheme autocmd
+--  在主题加载之后重新建立 link, 保证任何主题下状态栏始终跟背景融为一体
+vim.api.nvim_create_augroup('StatusLineBlend', { clear = true })
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = 'StatusLineBlend',
+  callback = function()
+    vim.api.nvim_set_hl(0, 'StatusLine', { link = 'Normal' })
+  end,
 })
-
--- StatusLineGit: Git 分支文字 (低对比, 不抢眼)
-vim.api.nvim_set_hl(0, 'StatusLineGit', {
-  fg = '#565f89',
-  bg = 'NONE',
-})
+-- 首次设一次 (启动时若尚未触发 ColorScheme)
+vim.api.nvim_set_hl(0, 'StatusLine', { link = 'Normal' })
 
 -- ── 状态栏格式串 ────────────────────────────────
 --  左: [模式] 文件路径 修改/只读标记
 --  右: Git分支  行:列
+--  全程使用默认前景色, 不引入任何自定义色块
 vim.opt.statusline = table.concat({
-  ' %#StatusLineAccent# %{v:lua._G._mode_name()} %*',    -- 模式徽章
+  ' [%{v:lua._G._mode_name()}] ',                          -- 模式徽章
   ' %<%f',                                                 -- 文件路径 (左截断)
   ' %m%r',                                                 -- [+]/[RO] 标记
   '%=',                                                    -- ← 左右分割 →
-  '%#StatusLineGit#',                                      -- Git 颜色
   ' %{v:lua._G._git_branch()}',                            -- Git 分支
-  '%*',                                                    -- 恢复默认高亮
   ' %l:%c ',                                               -- 行:列
 })
 
@@ -111,10 +110,29 @@ require('gitsigns').setup({
 -- UI 打磨 — 边框, 分割线, 命令行
 -- ═══════════════════════════════════════════════
 
--- 命令行高度: 1 (稳定), 激进用户可设为 0 (按 : 时浮动弹出)
-vim.opt.cmdheight = 1
+-- noice.nvim 接管命令行与消息: `:` 命令变为屏幕顶部居中浮动框 (参考 LazyVim)
+-- 搜索浮窗置于底部, 长消息走 split 不挤占状态行
+-- 配合 cmdheight=0, 使 statusline 真正贴到屏幕最底部
+require('noice').setup({
+  lsp = {
+    override = {
+      ['vim.lsp.util.convert_input_to_markdown_lines'] = true,
+      ['vim.lsp.util.stylize_markdown'] = true,
+    },
+  },
+  presets = {
+    bottom_search       = false,  -- / 搜索浮窗跟 `:` 一样置于顶部居中
+    command_palette     = true,   -- : 命令变为顶部居中命令面板
+    long_message_to_split = true, -- 超长消息走 split 不挤占状态栏
+    inc_rename          = false,  -- 未用 inc-rename 插件
+  },
+})
+
+-- 命令行高度归零: 原生命令行让位给 noice 浮窗, 状态栏贴到最底部
+vim.opt.cmdheight = 0
 
 -- 浮动窗口默认圆角边框 (LSP 悬停 / 补全文档 / Telescope 等)
+-- 注: noice 自行管理其浮窗边框, 此项不影响 noice
 vim.opt.winborder = 'rounded'
 
 -- 窗口分割线: 高对比粗线
