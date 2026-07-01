@@ -39,7 +39,7 @@ function M.apply_theme(name)
     elseif entry.name == 'tokyonight' then
       pcall(require('tokyonight').setup, { style = entry.variant })
     elseif entry.name == 'gruvbox' then
-      -- gruvbox 用 background 切深浅; contrast 控制 bg0 浓淡 (hard/soft/ "")
+      -- gruvbox 用 background 切深浅; contrast 控制 bg0 浓淡 (hard/soft/"")
       -- entry.variant='dark' 仅作语义占位, 真正深浅由 background 驱动
       vim.o.background = 'dark'
       pcall(require('gruvbox').setup, { contrast = 'hard' })
