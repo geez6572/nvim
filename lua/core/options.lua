@@ -25,13 +25,8 @@ vim.opt.smartindent = true                -- 基于语法的智能缩进
 vim.opt.breakindent = true                -- 折行时保持缩进层级
 vim.opt.wrap = false                      -- 默认不折行 (代码通常不折)
 vim.opt.linebreak = true                  -- 若折行则在单词边界断开
-vim.opt.formatoptions = vim.opt.formatoptions
-  - 't'                                   -- 不自动硬换行
-  + 'c'                                   -- 注释内自动换行
-  + 'r'                                   -- 注释继续
-  + 'o'                                   -- o/O 时注释继续
-  + 'q'                                   -- gq 格式化时允许注释换行
-  + 'j'                                   -- 合并行时移除注释 leader
+vim.opt.formatoptions:remove 't'           -- 不自动硬换行
+vim.opt.formatoptions:append 'croqj'       -- 注释换行、注释继续、gq 格式化与合并行行为
 
 -- ── 搜索 ─────────────────────────────────────
 vim.opt.hlsearch = false                  -- 不高亮所有匹配 (按需用 <leader>h 切换)
